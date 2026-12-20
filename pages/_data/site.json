@@ -2,7 +2,7 @@
   "url": "https://www.alikrema.com",
   "nav": [
     { "label": "my story", "url": "/story/" },
-    { "label": "work", "url": "/work/" },
+    { "label": "experiences", "url": "/work/" },
     { "label": "writing", "url": "/blog/" },
     { "label": "say hi", "url": "/contact/" }
   ]

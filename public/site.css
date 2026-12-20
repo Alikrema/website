@@ -197,6 +197,7 @@ h1, h2, h3, .home, .menu { font-family: var(--display); }
   transition: transform .3s var(--ease);
 }
 a:is(:hover, :focus-visible) .arrow { transform: translate(.1em, -.1em); }
+.section:has(.work) h1 { font-size: min(6.6vw, 6rem); }
 .work, .places { list-style: none; padding: 0; }
 .work { font-size: min(1em, max(1.55rem, 4.25svh)); }
 .row {
@@ -325,6 +326,7 @@ a:is(:hover, :focus-visible) .arrow { transform: translate(.1em, -.1em); }
     padding-block: clamp(3rem, 10svh, 6rem) 4rem;
   }
   .section h1 { font-size: clamp(3.75rem, 16vw, 6.75rem); }
+  .section:has(.work) h1 { font-size: min(13.6vw, 6rem); }
   .section-content {
     margin-top: clamp(2.5rem, 7svh, 4.25rem);
     font-size: min(7vw, 2.4rem);
