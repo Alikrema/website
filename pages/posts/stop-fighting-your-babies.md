@@ -1,12 +1,10 @@
 ---
 title: Stop Fighting Your Babies
 date: 2025-06-02
-displayDate: June 02, 2025
+displayDate: June 2, 2025
 machineDate: 2025-06-02
-layout: retro-page.njk
-pageType: post
-windowLabel: LOG_READER
-kicker: Log File / Psychology
+layout: site.njk
+post: true
 tags: [post, perfectionism, mental health, self-improvement]
 permalink: /blog/stop-fighting-your-babies/index.html
 readingTime: 3 min read
@@ -22,7 +20,7 @@ I had the time. I had the resources. I had what it takes to get this up and runn
 
 I spent hours and days just jumping from one thought to another, sitting in paralyzed stillness, not moving forward an inch. So yes, this mental state does indeed suck. However, there is a lot more to fear and perfectionism than simply being adversary entities that get in your way of being your best self.
 
-## The ["No Bad Parts"](https://www.goodreads.com/book/show/55384168-no-bad-parts) Philosophy
+## The ["No Bad Parts"](https://www.soundstrue.com/products/no-bad-parts-1) Philosophy
 
 I am a believer in **"no bad parts"**. Every emotion you experience, every destructive, annoying thought pattern, your coping mechanisms, everything you might dislike or even hate about yourself — they're all here to serve you.
 

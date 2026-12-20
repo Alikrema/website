@@ -1,0 +1,10 @@
+{
+  "url": "https://www.alikrema.com",
+  "nav": [
+    { "label": "my story", "url": "/story/", "hint": "egypt → philadelphia → tokyo" },
+    { "label": "work", "url": "/work/", "hint": "teaching, building kai, and how the two are related." },
+    { "label": "writing", "url": "/blog/", "hint": "things i’ve been thinking about." },
+    { "label": "favorites", "url": "/favorites/", "hint": "a book and a few rabbit holes." },
+    { "label": "say hi", "url": "/contact/", "hint": "english أو عربي" }
+  ]
+}

@@ -1,0 +1,307 @@
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plex Arabic";
+  src: url("/fonts/plex-arabic.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --ink: #14161b;
+  --blue: #005bf1;
+  --gray: #5f6471;
+  --ease: cubic-bezier(.19,.86,.25,1);
+  --display: "Helvetica Neue", Inter, Arial, sans-serif;
+  --gutter: clamp(1.35rem, 7vw, 8rem);
+  background: white;
+  color: var(--ink);
+  font: 100%/1.56 Inter, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+::selection { background: #c8f0ff; color: #062965; }
+body, h1, h2, h3, p, ul, ol, blockquote { margin: 0; }
+a {
+  color: var(--blue);
+  text-decoration-thickness: .055em;
+  text-underline-offset: .17em;
+  transition: color .2s;
+}
+a:hover, a:focus-visible { color: var(--ink); }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .14em;
+  border-radius: .045em;
+}
+a, button { touch-action: manipulation; }
+h1, h2, h3, .home, .menu { font-family: var(--display); }
+.star {
+  width: 100%;
+  height: auto;
+  color: var(--blue);
+  display: block;
+  transform: rotate(calc(-9deg + var(--turn, 0deg)));
+  transition: transform 640ms var(--ease);
+}
+.menu {
+  display: flex;
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .19s, transform .28s var(--ease);
+}
+.menu [aria-current] { color: var(--ink); }
+.menu a:active { transform: scale(.97); }
+
+/* The home page */
+.landing {
+  margin: auto;
+  max-width: min(78vw, 90rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.identity {
+  position: relative;
+  font: 700 min(15.2vw, 13.8rem)/.82 var(--display);
+}
+.identity h1 {
+  font: inherit;
+  letter-spacing: -.046em;
+  margin-left: -.035em;
+}
+.identity .kern { padding-inline: .026em .033em; }
+.spin {
+  position: absolute;
+  top: .26em;
+  left: .975em;
+  width: .51em;
+  background: transparent;
+  color: var(--blue);
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  transition: scale .26s var(--ease);
+}
+.spin::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.spin:hover { scale: 1.065; }
+.spin:active { scale: .88; }
+.aside {
+  position: absolute;
+  top: calc(100% + clamp(1.4rem, 3.2vw, 3rem));
+  left: 0;
+  width: 100%;
+  font: 450 clamp(1rem, 1.68vw, 1.6rem)/1.35 Inter, "Plex Arabic", sans-serif;
+  letter-spacing: -.024em;
+  color: var(--gray);
+  text-wrap: pretty;
+}
+.landing .menu {
+  align-items: flex-start;
+  flex-direction: column;
+  font-size: clamp(2rem, 4.24vw, 3.9rem);
+  letter-spacing: -.043em;
+  gap: .22em;
+}
+.landing .menu a:focus-visible { transform: translateX(.16em); }
+@media (hover: hover) {
+  .landing .menu a:hover { transform: translateX(.16em); }
+}
+
+/* Site navigation */
+.skip {
+  position: absolute;
+  left: 4%;
+  top: 1rem;
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+.mast {
+  margin: 0 auto;
+  padding: clamp(1.8rem, 5vw, 4.75rem) var(--gutter) 0;
+  max-width: 100rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.home {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(1.55rem, 2.45vw, 2.2rem);
+  letter-spacing: -.05em;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home .star { width: .65em; margin: .06em 0 0 .18em; }
+.home:hover .star, .home:focus-visible .star { --turn: 157.5deg; }
+.mast .menu {
+  column-gap: clamp(1.2rem, 3vw, 3.1rem);
+  font-size: clamp(1.06rem, 1.54vw, 1.38rem);
+}
+.mast .menu a:is(:hover, :focus-visible) { transform: translateY(-.12em); }
+
+/* The pages use normal document scrolling, including on mobile. */
+.page {
+  margin: clamp(4.2rem, 9vw, 9rem) auto clamp(6rem, 15vw, 14rem);
+  width: min(calc(100% - 2 * var(--gutter)), 44rem);
+}
+.page h1 {
+  font-size: clamp(3.6rem, 8.4vw, 7.25rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  line-height: 1;
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem) -.036em;
+  text-wrap: balance;
+}
+.prose {
+  font-size: clamp(1.1rem, .95rem + .4vw, 1.31rem);
+  letter-spacing: -.02em;
+  line-height: 1.64;
+  overflow-wrap: anywhere;
+}
+.prose :is(p, li) { text-wrap: pretty; }
+.prose > * + *, .prose section > * + * { margin-top: 1.12em; }
+.prose :is(section, article) + :is(section, article) { margin-top: 3.5em; }
+.prose h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.625rem);
+  font-weight: 560;
+  letter-spacing: -.042em;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.prose h2 + p { margin-top: .8em; }
+.prose section { scroll-margin-top: 2.6rem; }
+.prose .lead {
+  font-size: clamp(1.3rem, 2.3vw, 1.9rem);
+  letter-spacing: -.036em;
+  line-height: 1.4;
+}
+.prose .lead + section { margin-top: 2.8em; }
+.places, .elsewhere {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.45em;
+}
+.places {
+  margin: -1.1em 0 3em;
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  gap: 0 .6em;
+  letter-spacing: -.037em;
+}
+.places a, .elsewhere a, .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.places span { color: var(--gray); }
+.elsewhere { margin-top: 2.75em; font-size: .94em; }
+.arabic {
+  font: 400 1.23em/1.7 "Plex Arabic", sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+}
+.meta, .prose h2 + .meta {
+  color: var(--gray);
+  font-size: 1rem;
+  letter-spacing: -.016em;
+  margin-top: .9rem;
+}
+.entry h2 a { text-decoration: none; }
+.entry h2 a:hover { text-decoration: underline; }
+.entry p:last-child { margin-top: .65em; }
+.reader { width: min(calc(100% - 2 * var(--gutter)), 42rem); }
+.reader h1 {
+  font-size: clamp(2.8rem, 5.5vw, 4.9rem);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  margin: .45em 0 .3em -.032em;
+}
+.reader .prose { line-height: 1.75; letter-spacing: -.014em; margin: 2.8em 0; }
+.reader .prose h2 { font-size: 1.54em; margin-top: 2em; }
+.reader blockquote { border-left: 3px solid var(--blue); padding-left: 1.2em; }
+.reader ul, .reader ol { padding-left: 1.25em; }
+.reader li + li { margin-top: .55em; }
+.reader strong { font-weight: 650; }
+.reader img { max-width: 100%; height: auto; }
+.reader p:last-child:has(> em:only-child) { color: var(--gray); font-size: .86em; }
+
+@media (max-width: 46rem) {
+  .mast { flex-direction: column; align-items: flex-start; gap: .75rem; }
+  .mast .menu {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    width: min(100%, 27rem);
+    column-gap: .75rem;
+    font-size: clamp(.98rem, 4.1vw, 1.1rem);
+  }
+  .page { margin-top: clamp(3rem, 12vw, 5rem); }
+}
+@media (max-width: 40rem) and (orientation: portrait), (max-width: 31rem) {
+  .landing {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    max-width: min(80vw, 25rem);
+    padding-block: 3rem;
+    gap: clamp(4.75rem, 13svh, 7rem);
+  }
+  .identity { font-size: min(25vw, 8.5rem); }
+  .aside { width: min(80vw, 25rem); top: calc(100% + 1.25rem); }
+  .landing .menu { font-size: clamp(2rem, min(9.8vw, 5.1svh), 2.85rem); gap: .18em; }
+}
+@media (max-width: 23rem) {
+  :root { --gutter: 1.1rem; }
+  .mast .menu { font-size: .94rem; column-gap: .45rem; }
+  .places { column-gap: .33em; }
+  .page h1 { font-size: 3.2rem; }
+  .reader h1 { font-size: 2.5rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(root) { animation: fade-out .15s ease-in both; }
+  ::view-transition-new(root) { animation: rise .31s var(--ease) both; }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(.6rem); } }
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .menu a:is(:hover, :focus-visible), .home .star { transform: none; }
+}

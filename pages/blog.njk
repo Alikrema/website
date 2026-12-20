@@ -1,23 +1,14 @@
 ---
-title: Blog
-layout: retro-page.njk
+layout: site.njk
+title: Writing
+heading: writing
 permalink: /blog/index.html
-windowLabel: SAVE_FILES
-kicker: Archive / Writing
-description: Notes on building, psychology, fear, and whatever else is currently taking up too much RAM.
+description: Essays by Ali Krema on psychology, self-doubt, and being human.
 ---
-
-<div class="post-list">
-  {% for post in collections.post | reverse %}
-    <a class="save-slot" href="{{ post.url }}">
-      <span class="slot-number">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span>
-      <span class="slot-copy">
-        <h2>{{ post.data.title }}</h2>
-        <p>{{ post.data.summary }}</p>
-      </span>
-      <time class="slot-date" datetime="{{ post.data.machineDate }}">{{ post.data.displayDate }}</time>
-    </a>
-  {% else %}
-    <p class="empty-state">NO SAVE FILES FOUND... YET.</p>
-  {% endfor %}
-</div>
+{% for entry in collections.post | reverse %}
+  <article class="entry">
+    <h2><a href="{{ entry.url }}">{{ entry.data.title | escape }}</a></h2>
+    <p class="meta"><time datetime="{{ entry.data.machineDate }}">{{ entry.data.displayDate }}</time> · {{ entry.data.readingTime }}</p>
+    <p>{{ entry.data.summary | escape }}</p>
+  </article>
+{% endfor %}
