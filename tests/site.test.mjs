@@ -48,10 +48,11 @@ test("every page has working navigation, metadata, and a responsive layout", asy
 test("experiences keeps the work URL and lists the selected roles", async () => {
   assert.match(await html("index.html"), /href="\/work\/"\s*>experiences<\/a>/);
   const work = await html("work/index.html");
+  assert.match(work, /<title>experiences · Ali Krema<\/title>/);
   assert.match(work, /<h1>experiences<\/h1>/);
-  assert.match(work, /Borderless<small>co-founder &amp; CPO/);
-  assert.match(work, /Aydi<small>Applied AI Engineer/);
-  assert.match(work, /href="https:\/\/pennlabs\.org\/products\/penn-mobile\/">\s*<span>Penn Labs<small>Android Mobile Engineer/);
+  assert.match(work, /Borderless<small>co-founder &amp; CPO · Kai/);
+  assert.match(work, /Aydi<small>applied AI engineer/);
+  assert.match(work, /href="https:\/\/pennlabs\.org\/products\/penn-mobile\/">\s*<span>Penn Labs<small>Android mobile engineer/);
   assert.match(work, /Penn · CIS 1950<small>Android development instructor/);
   assert.match(work, /Penn · CIS 2400<small>teaching assistant · 3 semesters/);
   assert.doesNotMatch(work, /amit-learning|overflowapodcast|Overflow Podcast/i);
