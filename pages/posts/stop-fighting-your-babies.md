@@ -50,5 +50,3 @@ In hindsight, the more I tried to resist my crying, fearful part, the more power
 I am not resentful towards my fear, traumas, and destructive patterns. Frankly, talking to them has taught me more than "overcoming" them ever did.
 
 **Tune in to your inner podcast, give yourself a big hug, and stop fighting your babies.**
-
-_(**Disclaimer**: this is not licensed mental health advice. I'm just sharing snippets of my experience that could help. Please seek professional help if needed)_

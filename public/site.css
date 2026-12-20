@@ -215,38 +215,6 @@ a:is(:hover, :focus-visible) .arrow { transform: translate(.1em, -.1em); }
   color: var(--gray);
 }
 .entry .arrow { rotate: 45deg; }
-.email { position: relative; gap: .2em; }
-.email a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  overflow-wrap: anywhere;
-}
-.copy {
-  flex: none;
-  color: var(--blue);
-  background: none;
-  border: none;
-  padding: 0;
-  margin-right: calc(.33em - 22px);
-  font: inherit;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  transition: color .2s, scale .25s var(--ease);
-}
-.copy:hover { color: var(--ink); }
-.copy:active { scale: .86; }
-.copy svg { width: max(.66em, 20px); display: block; margin: auto; }
-.copy:not(.copied) .check, .copy.copied svg > :not(.check) { display: none; }
-.copy-status {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  font: 400 .9375rem Inter, sans-serif;
-  letter-spacing: -.015em;
-  color: var(--gray);
-}
 .socials {
   display: flex;
   flex-wrap: wrap;
@@ -349,7 +317,6 @@ a:is(:hover, :focus-visible) .arrow { transform: translate(.1em, -.1em); }
 .reader li + li { margin-top: .55em; }
 .reader strong { font-weight: 650; }
 .reader img { max-width: 100%; height: auto; }
-.reader p:last-child:has(> em:only-child) { color: var(--gray); font-size: .86em; }
 
 @media (max-width: 50rem) {
   .section {

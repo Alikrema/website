@@ -62,11 +62,12 @@ test("old public links resolve and the complete article is readable", async () =
     assert.match(page, /<time datetime="2025-06-02">June 2, 2025<\/time>/);
   }
   assert.match(essay, /<article>[\s\S]+I just found out[\s\S]+The Real Lesson[\s\S]+stop fighting your babies[\s\S]+<\/article>/i);
+  assert.doesNotMatch(essay, /licensed mental health advice|please seek professional help if needed/i);
 });
 
 test("contact links work without exposing the résumé or inactive social links", async () => {
   const contact = await html("contact/index.html");
-  assert.match(contact, /mailto:alikrema2\.0@gmail\.com/);
+  assert.doesNotMatch(contact, /mailto:|@gmail\.com|copy email address/i);
   assert.match(contact, /https:\/\/cal\.com\/ali-krema-dengzl\/quick-chat/);
   assert.match(contact, /https:\/\/www.linkedin.com\/in\/ali-krema\//);
   assert.match(contact, /https:\/\/github.com\/Alikrema/);
