@@ -4,7 +4,6 @@
     { "label": "my story", "url": "/story/" },
     { "label": "work", "url": "/work/" },
     { "label": "writing", "url": "/blog/" },
-    { "label": "favorites", "url": "/favorites/" },
     { "label": "say hi", "url": "/contact/" }
   ]
 }

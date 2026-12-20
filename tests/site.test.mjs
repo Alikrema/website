@@ -34,7 +34,7 @@ test("every page has working navigation, metadata, and a responsive layout", asy
     assert.match(doc, /<meta name="description" content=".+"/);
     assert.match(doc, /<meta property="og:image" content="https:\/\/www.alikrema.com\/ali-krema.png"/);
     assert.equal(doc.match(/<h1\b/g)?.length, 1);
-    for (const route of ["story", "work", "blog", "favorites", "contact"]) {
+    for (const route of ["story", "work", "blog", "contact"]) {
       assert.ok(doc.includes(`href="/${route}/"`), `Missing ${route} on ${page}`);
     }
   }
@@ -43,6 +43,13 @@ test("every page has working navigation, metadata, and a responsive layout", asy
   assert.match(css, /prefers-reduced-motion: reduce/);
   assert.match(css, /min-height: 100svh/);
   assert.doesNotMatch(css, /overflow(-y)?:\s*hidden/);
+});
+
+test("favorites stays unpublished and out of navigation", async () => {
+  assert.ok(!files.has("favorites/index.html"));
+  for (const page of pages) {
+    assert.doesNotMatch(await html(page), /href="\/favorites\/?"/);
+  }
 });
 
 test("old public links resolve and the complete article is readable", async () => {
@@ -62,6 +69,8 @@ test("contact links work without exposing the résumé or inactive social links"
   assert.match(contact, /mailto:alikrema2\.0@gmail\.com/);
   assert.match(contact, /https:\/\/cal\.com\/ali-krema-dengzl\/quick-chat/);
   assert.match(contact, /https:\/\/www.linkedin.com\/in\/ali-krema\//);
+  assert.match(contact, /https:\/\/github.com\/Alikrema/);
+  assert.match(contact, /https:\/\/www.youtube.com\/@alikrema2.0/);
   assert.ok(![...files].some(file => file.endsWith(".pdf")));
   for (const page of pages) {
     assert.doesNotMatch(await html(page), /resume\.pdf|instagram\.com|retro-pages|og-pixel/);

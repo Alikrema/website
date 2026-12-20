@@ -5,8 +5,8 @@ heading: writing
 permalink: /blog/index.html
 ---
 {% for entry in collections.post | reverse %}
-  <article class="entry">
-    <h2><a href="{{ entry.url }}">{{ entry.data.title | escape }}</a></h2>
-    <p class="meta"><time datetime="{{ entry.data.machineDate }}">{{ entry.data.displayDate }}</time> · {{ entry.data.readingTime }}</p>
-  </article>
+  <a class="row entry" href="{{ entry.url }}">
+    <span>{{ entry.data.title | escape }}<small><time datetime="{{ entry.data.machineDate }}">{{ entry.data.displayDate }}</time> · {{ entry.data.readingTime }}</small></span>
+    {% include "arrow.njk" %}
+  </a>
 {% endfor %}

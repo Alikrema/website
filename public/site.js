@@ -17,3 +17,28 @@ if (spin) {
     });
   }
 }
+
+const copy = document.querySelector(".copy");
+if (copy && navigator.clipboard?.writeText) {
+  const email = document.querySelector(".email a");
+  const feedback = document.querySelector(".copy-status");
+  let reset;
+
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(email.textContent);
+      copy.classList.add("copied");
+      feedback.textContent = "email copied";
+    } catch {
+      window.getSelection()?.selectAllChildren(email);
+      copy.classList.remove("copied");
+      feedback.textContent = "email selected";
+    }
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      copy.classList.remove("copied");
+      feedback.textContent = "";
+    }, 2200);
+  });
+}
