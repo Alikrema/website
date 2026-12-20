@@ -2,16 +2,14 @@
 layout: site.njk
 permalink: /index.html
 home: true
-description: "Ali Krema. From Egypt to Philadelphia to Tokyo. I’m a co-founder of Borderless, building Kai. I love teaching and occasionally write about being human."
 ---
 <main class="landing">
   <div class="identity">
     <h1 aria-label="Ali Krema">ali<br>k<span class="kern">r</span>ema</h1>
-    <button type="button" class="spin" hidden aria-label="A little more about Ali" aria-controls="aside">
+    <button type="button" class="spin" hidden aria-label="Spin the asterisk">
       {% include "star.njk" %}
     </button>
     <noscript><span class="spin">{% include "star.njk" %}</span></noscript>
-    <p class="aside" id="aside" aria-live="polite" aria-atomic="true"></p>
   </div>
   {% include "nav.njk" %}
 </main>

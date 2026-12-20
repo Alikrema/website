@@ -1,7 +1,6 @@
 <nav class="menu" aria-label="Main">
   {% for link in site.nav %}
     <a href="{{ link.url }}"
-      {% if link.url == page.url %}aria-current="page"{% elif post and link.url == "/blog/" %}aria-current="location"{% endif %}
-      {% if home %}data-hint="{{ link.hint | escape }}"{% endif %}>{{ link.label }}</a>
+      {% if link.url == page.url %}aria-current="page"{% elif post and link.url == "/blog/" %}aria-current="location"{% endif %}>{{ link.label }}</a>
   {% endfor %}
 </nav>

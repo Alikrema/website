@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#ffffff">
     {% set pageTitle %}{% if title %}{{ title }} · {% endif %}Ali Krema{% endset %}
     <title>{{ pageTitle | escape }}</title>
-    <meta name="description" content="{{ description | escape }}">
+    <meta name="description" content="{{ (description or pageTitle) | escape }}">
     <link rel="canonical" href="{{ site.url }}{{ page.url }}">
     <meta property="og:type" content="{% if post %}article{% else %}website{% endif %}">
     <meta property="og:site_name" content="Ali Krema">
     <meta property="og:title" content="{{ pageTitle | escape }}">
-    <meta property="og:description" content="{{ description | escape }}">
+    <meta property="og:description" content="{{ (description or pageTitle) | escape }}">
     <meta property="og:url" content="{{ site.url }}{{ page.url }}">
     <meta property="og:image" content="{{ site.url }}/ali-krema.png">
-    <meta property="og:image:alt" content="Ali Krema with a blue asterisk">
+    <meta property="og:image:alt" content="Ali Krema">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
     <link rel="apple-touch-icon" href="/touch-icon.png">
     <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/site.css">
-    <script defer src="/site.js"></script>
+    {% if home %}<script defer src="/site.js?v=2"></script>{% endif %}
   </head>
   <body>
     {% if home %}

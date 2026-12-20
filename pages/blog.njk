@@ -3,12 +3,10 @@ layout: site.njk
 title: Writing
 heading: writing
 permalink: /blog/index.html
-description: Essays by Ali Krema on psychology, self-doubt, and being human.
 ---
 {% for entry in collections.post | reverse %}
   <article class="entry">
     <h2><a href="{{ entry.url }}">{{ entry.data.title | escape }}</a></h2>
     <p class="meta"><time datetime="{{ entry.data.machineDate }}">{{ entry.data.displayDate }}</time> · {{ entry.data.readingTime }}</p>
-    <p>{{ entry.data.summary | escape }}</p>
   </article>
 {% endfor %}

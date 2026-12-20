@@ -57,11 +57,11 @@ test("old public links resolve and the complete article is readable", async () =
   assert.match(essay, /<article>[\s\S]+I just found out[\s\S]+The Real Lesson[\s\S]+stop fighting your babies[\s\S]+<\/article>/i);
 });
 
-test("contact is open to students without exposing the résumé or inactive social links", async () => {
+test("contact links work without exposing the résumé or inactive social links", async () => {
   const contact = await html("contact/index.html");
   assert.match(contact, /mailto:alikrema2\.0@gmail\.com/);
   assert.match(contact, /https:\/\/cal\.com\/ali-krema-dengzl\/quick-chat/);
-  assert.match(contact, /lang="ar" dir="rtl"/);
+  assert.match(contact, /https:\/\/www.linkedin.com\/in\/ali-krema\//);
   assert.ok(![...files].some(file => file.endsWith(".pdf")));
   for (const page of pages) {
     assert.doesNotMatch(await html(page), /resume\.pdf|instagram\.com|retro-pages|og-pixel/);
