@@ -48,8 +48,12 @@ test("every page has working navigation, metadata, and a responsive layout", asy
 test("old public links resolve and the complete article is readable", async () => {
   const slug = "blog/stop-fighting-your-babies/";
   assert.match(await html("lore/index.html"), /http-equiv="refresh" content="0; url=\/story\/"/);
-  assert.ok((await html("blog/index.html")).includes(`href="/${slug}"`));
+  const index = await html("blog/index.html");
+  assert.ok(index.includes(`href="/${slug}"`));
   const essay = await html(slug + "index.html");
+  for (const page of [index, essay]) {
+    assert.match(page, /<time datetime="2025-06-02">June 2, 2025<\/time>/);
+  }
   assert.match(essay, /<article>[\s\S]+I just found out[\s\S]+The Real Lesson[\s\S]+stop fighting your babies[\s\S]+<\/article>/i);
 });
 

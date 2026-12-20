@@ -2,7 +2,7 @@
 title: Stop Fighting Your Babies
 date: 2025-06-02
 displayDate: June 2, 2025
-machineDate: 2025-06-02
+machineDate: "2025-06-02"
 layout: site.njk
 post: true
 tags: [post, perfectionism, mental health, self-improvement]
